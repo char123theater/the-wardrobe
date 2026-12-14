@@ -1,426 +1,1321 @@
 <!DOCTYPE html>
+
+
 <html lang="en">
+
+
 <head>
+
+
 <meta charset="UTF-8">
+
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Wardrobe</title>
+
+
+<title>The Wardrobe | Your Personal Style</title>
+
+
 <style>
-:root{--pink:#c77f91;--pink-dark:#a85f73;--blush:#f8e9ec;--cream:#fffaf5;--ink:#403638;--muted:#8c7b7e;--line:#eadde0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-h1,h2,h3,.brand{font-family:Georgia,serif}
-.top{background:#fffdfb;border-bottom:1px solid var(--line);padding:22px 5vw;display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5}
-.brand{font-size:29px;letter-spacing:1px;color:var(--pink-dark)}
-.tag{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:4px}
-.nav{display:flex;gap:7px;flex-wrap:wrap}
-.nav button,.btn{border:0;border-radius:22px;padding:10px 15px;background:var(--blush);color:var(--pink-dark);font-weight:600}
-.nav button.active,.btn.primary{background:var(--pink);color:white}
-main{max-width:1180px;margin:34px auto;padding:0 22px 70px}
-.page{display:none}.page.active{display:block}
-.eyebrow{color:var(--pink-dark);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:bold}
-h1{font-size:38px;font-weight:normal;margin:8px 0}
-h2{font-size:27px;font-weight:normal;margin:0 0 16px}
-h3{font-size:20px;font-weight:normal;margin:0 0 8px}
-.sub{color:var(--muted);line-height:1.6}
-.hero{background:linear-gradient(120deg,#f8e9ec,#fff8f0);border-radius:24px;padding:38px;margin-bottom:24px}
-.hero p{max-width:580px;line-height:1.7;color:#705e62}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
-.stat,.panel,.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px}
-.stat strong{display:block;font:28px Georgia;color:var(--pink-dark);margin-bottom:4px}
-.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
-.field{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 13px;color:var(--ink);min-width:0}
-.field:focus{outline:2px solid #e9bdc8}
-.toolbar .field{flex:1;min-width:150px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
-.item-card{padding:0;overflow:hidden}
-.photo{height:205px;background:#f7eef0;display:flex;align-items:center;justify-content:center;color:#b58d98;font-size:13px;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-.item-info{padding:13px}
-.item-info p{margin:5px 0;color:var(--muted);font-size:12px}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.small{font-size:12px;padding:7px 10px}
-.empty{padding:36px;text-align:center;border:1px dashed #d9bdc4;border-radius:18px;color:var(--muted);grid-column:1/-1}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.formgrid label,.stack label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
-.formgrid input,.formgrid select,.formgrid textarea,.stack input,.stack textarea,.stack select{width:100%;margin-top:5px}
-.wide{grid-column:1/-1}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
-.outfit-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
-.pick{border:1px solid var(--line);border-radius:13px;padding:9px;background:white}
-.pick img{width:100%;height:110px;object-fit:cover;border-radius:8px}
-.pick label{display:flex;gap:7px;align-items:center;font-size:13px;margin-top:7px}
-.look-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:white}
-.look-photos{display:flex;gap:7px;overflow:auto;margin:10px 0}
-.look-photos img{width:76px;height:86px;object-fit:cover;border-radius:8px}
-.calendar-list{display:grid;gap:10px}
-.calendar-entry{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
-.muted{color:var(--muted);font-size:12px}
-.pill{display:inline-block;background:var(--blush);color:var(--pink-dark);padding:5px 9px;border-radius:15px;font-size:11px}
-.divider{border:0;border-top:1px solid var(--line);margin:22px 0}
-.notice{background:#fff7e9;border:1px solid #f0dfbf;padding:12px 14px;border-radius:12px;color:#755f3e;font-size:13px;line-height:1.5}
-.footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
-.hidden{display:none!important}
-@media(max-width:760px){
-.top{align-items:flex-start;flex-direction:column}
-.nav{width:100%}
-.nav button{font-size:12px;padding:9px 11px}
-.stats{grid-template-columns:repeat(2,1fr)}
-.hero{padding:25px}
-h1{font-size:32px}
-.formgrid{grid-template-columns:1fr}
-.wide{grid-column:auto}
+
+
+:root{
+
+
+  --pink:#e8b9c5;
+
+
+  --rose:#b87588;
+
+
+  --pale:#faedf0;
+
+
+  --cream:#fffaf8;
+
+
+  --ink:#42363a;
+
+
+  --muted:#927f83;
+
+
+  --line:#eedde1;
+
+
 }
+
+
+*{box-sizing:border-box}
+
+
+body{
+
+
+  margin:0;
+
+
+  background:var(--cream);
+
+
+  color:var(--ink);
+
+
+  font-family:Arial,sans-serif;
+
+
+}
+
+
+header{
+
+
+  text-align:center;
+
+
+  padding:48px 20px 34px;
+
+
+  background:linear-gradient(135deg,#f8e5e9,#fff8f5);
+
+
+  border-bottom:1px solid var(--line);
+
+
+}
+
+
+.eyebrow{
+
+
+  font-size:10px;
+
+
+  letter-spacing:4px;
+
+
+  color:var(--rose);
+
+
+  text-transform:uppercase;
+
+
+}
+
+
+h1{
+
+
+  font-family:Georgia,serif;
+
+
+  font-size:clamp(36px,7vw,62px);
+
+
+  font-weight:400;
+
+
+  letter-spacing:5px;
+
+
+  margin:17px 0 9px;
+
+
+}
+
+
+header p{
+
+
+  font-family:Georgia,serif;
+
+
+  font-style:italic;
+
+
+  color:var(--muted);
+
+
+  font-size:15px;
+
+
+}
+
+
+nav{
+
+
+  display:flex;
+
+
+  justify-content:center;
+
+
+  gap:35px;
+
+
+  padding:19px;
+
+
+  border-bottom:1px solid var(--line);
+
+
+  background:#fffaf8;
+
+
+  position:sticky;
+
+
+  top:0;
+
+
+  z-index:5;
+
+
+}
+
+
+nav button{
+
+
+  border:0;
+
+
+  background:none;
+
+
+  color:var(--muted);
+
+
+  font-size:11px;
+
+
+  letter-spacing:2px;
+
+
+  cursor:pointer;
+
+
+  padding:8px 2px;
+
+
+}
+
+
+nav button.active{
+
+
+  color:var(--rose);
+
+
+  border-bottom:1px solid var(--rose);
+
+
+}
+
+
+main{
+
+
+  max-width:1050px;
+
+
+  margin:auto;
+
+
+  padding:38px 6%;
+
+
+  min-height:65vh;
+
+
+}
+
+
+h2{
+
+
+  font-family:Georgia,serif;
+
+
+  font-weight:400;
+
+
+  font-size:32px;
+
+
+  margin-bottom:8px;
+
+
+}
+
+
+.subtitle{
+
+
+  color:var(--muted);
+
+
+  font-size:13px;
+
+
+  line-height:1.7;
+
+
+}
+
+
+.section-head{
+
+
+  display:flex;
+
+
+  justify-content:space-between;
+
+
+  align-items:end;
+
+
+  gap:15px;
+
+
+  flex-wrap:wrap;
+
+
+  margin-bottom:25px;
+
+
+}
+
+
+.addbox{
+
+
+  background:var(--pale);
+
+
+  border:1px solid var(--line);
+
+
+  padding:22px;
+
+
+  margin:25px 0 30px;
+
+
+}
+
+
+.addbox h3,.outfitbox h3{
+
+
+  font-family:Georgia,serif;
+
+
+  font-weight:400;
+
+
+  font-size:21px;
+
+
+  margin-top:0;
+
+
+}
+
+
+.fields{
+
+
+  display:flex;
+
+
+  flex-wrap:wrap;
+
+
+  gap:10px;
+
+
+  align-items:center;
+
+
+}
+
+
+input,select{
+
+
+  min-width:0;
+
+
+  padding:13px;
+
+
+  border:1px solid #e8d4da;
+
+
+  background:white;
+
+
+  color:var(--ink);
+
+
+  font-size:13px;
+
+
+  border-radius:2px;
+
+
+}
+
+
+input[type=file]{max-width:100%}
+
+
+button.action{
+
+
+  background:var(--rose);
+
+
+  color:white;
+
+
+  border:1px solid var(--rose);
+
+
+  padding:14px 20px;
+
+
+  letter-spacing:1px;
+
+
+  font-size:10px;
+
+
+  cursor:pointer;
+
+
+  transition:.2s;
+
+
+}
+
+
+button.action:hover{background:#94596d}
+
+
+.grid{
+
+
+  display:grid;
+
+
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+
+
+  gap:19px;
+
+
+}
+
+
+.item{
+
+
+  background:white;
+
+
+  border:1px solid var(--line);
+
+
+  padding:10px;
+
+
+}
+
+
+.item img{
+
+
+  width:100%;
+
+
+  height:210px;
+
+
+  object-fit:cover;
+
+
+  background:var(--pale);
+
+
+}
+
+
+.item p{
+
+
+  font-family:Georgia,serif;
+
+
+  font-size:16px;
+
+
+  margin:11px 0 5px;
+
+
+}
+
+
+.item small{
+
+
+  color:var(--muted);
+
+
+  font-size:10px;
+
+
+  letter-spacing:1px;
+
+
+  text-transform:uppercase;
+
+
+}
+
+
+.delete{
+
+
+  border:0;
+
+
+  background:none;
+
+
+  color:var(--rose);
+
+
+  cursor:pointer;
+
+
+  font-size:11px;
+
+
+  padding:10px 0 2px;
+
+
+}
+
+
+.empty{
+
+
+  text-align:center;
+
+
+  padding:45px 15px;
+
+
+  background:#fcf2f4;
+
+
+  color:var(--muted);
+
+
+  font-family:Georgia,serif;
+
+
+  font-style:italic;
+
+
+}
+
+
+.hidden{display:none!important}
+
+
+.outfitbox{
+
+
+  background:var(--pale);
+
+
+  border:1px solid var(--line);
+
+
+  padding:22px;
+
+
+  margin:25px 0;
+
+
+}
+
+
+.checks{
+
+
+  display:grid;
+
+
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+
+
+  gap:10px;
+
+
+  margin:15px 0;
+
+
+}
+
+
+.checks label{
+
+
+  background:white;
+
+
+  border:1px solid var(--line);
+
+
+  padding:12px;
+
+
+  font-size:12px;
+
+
+  display:flex;
+
+
+  gap:8px;
+
+
+  align-items:center;
+
+
+}
+
+
+.checks input{accent-color:var(--rose)}
+
+
+.outfit{
+
+
+  background:white;
+
+
+  border:1px solid var(--line);
+
+
+  padding:20px;
+
+
+  margin:15px 0;
+
+
+}
+
+
+.outfit h3{
+
+
+  font-family:Georgia,serif;
+
+
+  font-weight:400;
+
+
+  font-size:21px;
+
+
+}
+
+
+.outfit img{
+
+
+  width:105px;
+
+
+  height:125px;
+
+
+  object-fit:cover;
+
+
+  margin:5px 7px 5px 0;
+
+
+}
+
+
+footer{
+
+
+  background:#f8e8ec;
+
+
+  text-align:center;
+
+
+  padding:35px 15px;
+
+
+  color:var(--rose);
+
+
+  font-family:Georgia,serif;
+
+
+  font-style:italic;
+
+
+  font-size:14px;
+
+
+}
+
+
+@media(max-width:520px){
+
+
+  nav{gap:20px}
+
+
+  main{padding:28px 5%}
+
+
+  .fields{flex-direction:column;align-items:stretch}
+
+
+  .fields input,.fields select,.fields button{width:100%}
+
+
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+
+  .item img{height:175px}
+
+
+}
+
+
 </style>
+
+
 </head>
+
+
 <body>
-<header class="top">
-<div>
-<div class="brand">The Wardrobe</div>
-<div class="tag">A little space for your personal style</div>
-</div>
-<nav class="nav" aria-label="Main navigation">
-<button class="active" data-page="home">Home</button>
-<button data-page="closet">My Closet</button>
-<button data-page="studio">Outfit Studio</button>
-<button data-page="calendar">Calendar</button>
-<button data-page="inspiration">Inspiration</button>
-<button data-page="style">Style Me</button>
-<button data-page="favorites">Favorites</button>
-<button data-page="find">Find the Look</button>
-</nav>
+
+
+<header>
+
+
+  <div class="eyebrow">A personal style journal</div>
+
+
+  <h1>THE WARDROBE</h1>
+
+
+  <p>Discover your style. Create your story.</p>
+
+
 </header>
 
 
+<nav>
+
+
+  <button class="active" onclick="showPage('closet',this)">MY CLOSET</button>
+
+
+  <button onclick="showPage('outfits',this)">OUTFIT PLANNER</button>
+
+
+</nav>
+
+
 <main>
-<section id="home" class="page active">
-<div class="hero">
-<div class="eyebrow">Welcome to your style space</div>
-<h1>Your wardrobe, thoughtfully put together.</h1>
-<p>Keep track of the pieces you love, plan outfits, save inspiration, and discover new looks. Make it yours, one outfit at a time.</p>
-<button class="btn primary" onclick="showPage('closet')">Explore my closet</button>
-</div>
-<div class="stats">
-<div class="stat"><strong id="statItems">0</strong><span>Closet pieces</span></div>
-<div class="stat"><strong id="statLooks">0</strong><span>Saved outfits</span></div>
-<div class="stat"><strong id="statFavs">0</strong><span>Favorites</span></div>
-<div class="stat"><strong id="statPlanned">0</strong><span>Planned days</span></div>
-</div>
-<div class="panel">
-<h2>Your closet at a glance</h2>
-<p class="sub" id="categorySummary">Add your first piece to get started.</p>
-<button class="btn" onclick="showPage('studio')">Create an outfit</button>
-</div>
+
+
+<section id="closet">
+
+
+  <div class="section-head">
+
+
+    <div>
+
+
+      <h2>My Closet</h2>
+
+
+      <p class="subtitle">Every piece, thoughtfully collected.</p>
+
+
+    </div>
+
+
+    <span class="eyebrow" id="count">0 PIECES</span>
+
+
+  </div>
+
+
+  <div class="addbox">
+
+
+    <h3>Add a new piece</h3>
+
+
+    <div class="fields">
+
+
+      <input id="photo" type="file" accept="image/*">
+
+
+      <input id="name" placeholder="Item name">
+
+
+      <select id="category">
+
+
+        <option>Tops</option>
+
+
+        <option>Bottoms</option>
+
+
+        <option>Dresses</option>
+
+
+        <option>Shoes</option>
+
+
+        <option>Accessories</option>
+
+
+        <option>Outerwear</option>
+
+
+      </select>
+
+
+      <button class="action" onclick="addItem()">+ ADD TO CLOSET</button>
+
+
+    </div>
+
+
+  </div>
+
+
+  <div id="wardrobe" class="grid"></div>
+
+
+  <div id="empty" class="empty">
+
+
+    Your wardrobe story starts here.<br>
+
+
+    Add your first piece above.
+
+
+  </div>
+
+
 </section>
 
 
-<section id="closet" class="page">
-<div class="section-head">
-<div>
-<div class="eyebrow">The pieces you own</div>
-<h1>My Closet</h1>
-<p class="sub">Add photos and details to keep everything organized.</p>
-</div>
-<button class="btn primary" onclick="toggle('addItem')">+ Add a piece</button>
-</div>
-<div id="addItem" class="panel hidden">
-<h2>Add to your closet</h2>
-<form id="itemForm" class="formgrid">
-<label>Item name<input class="field" name="name" required placeholder="e.g. Cream knit cardigan"></label>
-<label>Category<select class="field" name="category"><option>Tops</option><option>Bottoms</option><option>Dresses</option><option>Shoes</option><option>Accessories</option><option>Outerwear</option><option>Other</option></select></label>
-<label>Color<input class="field" name="color" placeholder="e.g. Cream"></label>
-<label>Season<select class="field" name="season"><option>All seasons</option><option>Spring</option><option>Summer</option><option>Fall</option><option>Winter</option></select></label>
-<label class="wide">Photo<input class="field" type="file" name="photo" accept="image/*"></label>
-<label class="wide">Notes<textarea class="field" name="notes" rows="2" placeholder="Fit, brand, styling ideas..."></textarea></label>
-<div class="wide"><button class="btn primary">Save to my closet</button> <button type="button" class="btn" onclick="toggle('addItem')">Cancel</button></div>
-</form>
-</div>
-<div class="toolbar">
-<input id="closetSearch" class="field" placeholder="Search your closet...">
-<select id="categoryFilter" class="field"><option value="">All categories</option><option>Tops</option><option>Bottoms</option><option>Dresses</option><option>Shoes</option><option>Accessories</option><option>Outerwear</option><option>Other</option></select>
-<select id="seasonFilter" class="field"><option value="">All seasons</option><option>Spring</option><option>Summer</option><option>Fall</option><option>Winter</option><option>All seasons</option></select>
-</div>
-<div id="closetGrid" class="grid"></div>
+<section id="outfits" class="hidden">
+
+
+  <h2>Outfit Planner</h2>
+
+
+  <p class="subtitle">Put together a look for every occasion.</p>
+
+
+  <div class="outfitbox">
+
+
+    <h3>Create a look</h3>
+
+
+    <div class="fields">
+
+
+      <input id="outfitName" placeholder="Name your outfit">
+
+
+      <select id="occasion">
+
+
+        <option>Everyday</option>
+
+
+        <option>School or Work</option>
+
+
+        <option>Dinner</option>
+
+
+        <option>Special Occasion</option>
+
+
+        <option>Vacation</option>
+
+
+        <option>Weekend</option>
+
+
+      </select>
+
+
+    </div>
+
+
+    <p class="subtitle">Select the pieces you want to wear:</p>
+
+
+    <div id="choices" class="checks"></div>
+
+
+    <button class="action" onclick="saveOutfit()">SAVE MY OUTFIT</button>
+
+
+  </div>
+
+
+  <h2>Saved Looks</h2>
+
+
+  <p class="subtitle">Your favorite combinations, all in one place.</p>
+
+
+  <div id="saved"></div>
+
+
+  <div id="emptyLooks" class="empty">Your next favorite outfit could be here.</div>
+
+
 </section>
 
 
-<section id="studio" class="page">
-<div class="eyebrow">Mix, match, save</div>
-<h1>Outfit Studio</h1>
-<p class="sub">Choose pieces from your closet to create an outfit.</p>
-<div class="panel">
-<form id="lookForm" class="stack">
-<label>Outfit name<input class="field" id="lookName" required placeholder="e.g. Saturday coffee"></label>
-<label>Notes<textarea class="field" id="lookNotes" rows="2" placeholder="Where you'd wear it, styling notes..."></textarea></label>
-<h3>Choose your pieces</h3>
-<div id="outfitPicks" class="outfit-picks"></div>
-<button class="btn primary">Save outfit</button>
-</form>
-</div>
-<hr class="divider">
-<h2>Saved outfits</h2>
-<div id="looksGrid" class="grid"></div>
-</section>
-
-
-<section id="calendar" class="page">
-<div class="eyebrow">Plan ahead</div>
-<h1>Outfit Calendar</h1>
-<p class="sub">Save an outfit for a date so getting dressed is one less thing to think about.</p>
-<div class="panel">
-<form id="calendarForm" class="formgrid">
-<label>Date<input class="field" type="date" id="planDate" required></label>
-<label>Outfit<select class="field" id="planLook" required></select></label>
-<label class="wide">Notes<input class="field" id="planNotes" placeholder="Weather, occasion, reminders..."></label>
-<div class="wide"><button class="btn primary">Add to calendar</button></div>
-</form>
-</div>
-<div class="toolbar">
-<select class="field" id="calendarFilter"><option value="all">All plans</option><option value="upcoming">Upcoming</option><option value="past">Past</option></select>
-</div>
-<div id="calendarList" class="calendar-list"></div>
-</section>
-
-
-<section id="inspiration" class="page">
-<div class="eyebrow">Ideas worth keeping</div>
-<h1>Inspiration Board</h1>
-<p class="sub">Save outfit photos, style ideas, and little notes for later.</p>
-<div class="panel">
-<form id="inspoForm" class="formgrid">
-<label class="wide">Caption<input class="field" id="inspoCaption" placeholder="What do you like about this look?"></label>
-<label class="wide">Upload inspiration photo<input class="field" type="file" id="inspoPhoto" accept="image/*" required></label>
-<div class="wide"><button class="btn primary">Save inspiration</button></div>
-</form>
-</div>
-<div id="inspoGrid" class="grid" style="margin-top:18px"></div>
-</section>
-
-
-<section id="style" class="page">
-<div class="eyebrow">A little outfit inspiration</div>
-<h1>Style Me</h1>
-<p class="sub">Let your own closet surprise you with a random combination.</p>
-<div class="panel">
-<label>Choose a category to include
-<select id="styleMode" class="field"><option value="any">Anything goes</option><option value="casual">Casual mix</option><option value="dressy">Dressier mix</option></select>
-</label>
-<p class="muted">This creates a random mix from the items you've added.</p>
-<button class="btn primary" id="generateBtn">Generate an outfit</button>
-<div id="randomResult" class="outfit-picks"></div>
-<button class="btn hidden" id="saveRandom">Save this outfit</button>
-</div>
-</section>
-
-
-<section id="favorites" class="page">
-<div class="eyebrow">Your most-loved pieces</div>
-<h1>Favorites</h1>
-<p class="sub">Clothing and outfits you've marked with a heart.</p>
-<h2>Favorite clothing</h2>
-<div id="favoriteItems" class="grid"></div>
-<hr class="divider">
-<h2>Favorite outfits</h2>
-<div id="favoriteLooks" class="grid"></div>
-</section>
-
-
-<section id="find" class="page">
-<div class="eyebrow">Inspired by a look you found</div>
-<h1>Find the Look</h1>
-<p class="sub">Save a social-media outfit image, describe the pieces you love, and jump to shopping searches for exact or similar styles.</p>
-<div class="panel">
-<form id="findForm" class="formgrid">
-<label class="wide">Upload outfit screenshot<input class="field" type="file" id="findPhoto" accept="image/*"></label>
-<label class="wide">Describe the outfit or pieces<input class="field" id="findDescription" required placeholder="e.g. cropped brown leather jacket, straight-leg jeans, black ballet flats"></label>
-<label>Search preference<select class="field" id="findType"><option value="both">Exact match + similar options</option><option value="exact">Exact item searches first</option><option value="similar">Similar styles</option></select></label>
-<label>Budget (optional)<select class="field" id="findBudget"><option value="">Any price</option><option value="under $50">Under $50</option><option value="under $100">Under $100</option><option value="under $200">Under $200</option></select></label>
-<div class="wide"><button class="btn primary">Find shopping options</button></div>
-</form>
-</div>
-<div id="findResults" class="grid" style="margin-top:18px"></div>
-<p class="notice" style="margin-top:18px">Photo matching note: this version does not automatically recognize clothing in an image or guarantee an exact product match. It uses your description to create shopping searches. Add details like color, fabric, shape, and brand if you know them.</p>
-</section>
 </main>
 
 
-<div class="footer">THE WARDROBE · Made for your everyday style</div>
+<footer>
+
+
+  A wardrobe that feels like you.
+
+
+</footer>
 
 
 <script>
-const $=id=>document.getElementById(id);
-const read=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-let items=read('wardrobeItems').map(x=>({...x,id:x.id??(Date.now()+Math.random()),favorite:!!x.favorite}));
-let looks=read('wardrobeLooks').map(x=>({...x,id:x.id??(Date.now()+Math.random()),favorite:!!x.favorite,items:Array.isArray(x.items)?x.items.map(v=>typeof v==='object'?(v.id??null):v).filter(v=>v!==null):[]}));
-let plans=read('wardrobeCalendar'), inspiration=read('wardrobeInspiration'), randomIds=[];
 
 
-function persist(){
-localStorage.setItem('wardrobeItems',JSON.stringify(items));
-localStorage.setItem('wardrobeLooks',JSON.stringify(looks));
-localStorage.setItem('wardrobeCalendar',JSON.stringify(plans));
-localStorage.setItem('wardrobeInspiration',JSON.stringify(inspiration));
-renderAll();
-}
-function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
-document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
-window.scrollTo({top:0,behavior:'smooth'});
-renderAll();
-}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function toggle(id){$(id).classList.toggle('hidden')}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function img(src,alt=''){return src?<img src="${src}" alt="${esc(alt)}">:'<span>No photo added</span>'}
+let clothes=JSON.parse(localStorage.getItem('wardrobeItems')||'[]');
 
 
-function itemCard(x){
-return `<article class="card item-card">
-<div class="photo">${img(x.photo,x.name)}</div>
-<div class="item-info">
-<strong>${esc(x.name)}</strong>
-<p>${esc(x.category||'Other')} · ${esc(x.color||'Color not set')}</p>
-<p>${esc(x.season||'')}</p>
-<div class="actions">
-<button class="btn small" onclick="editItem('${x.id}')">Edit</button>
-<button class="btn small" onclick="favoriteItem('${x.id}')">${x.favorite?'♥':'♡'} Favorite</button>
-<button class="btn small" onclick="deleteItem('${x.id}')">Remove</button>
-</div></div></article>`;
-}
-function renderCloset(){
-let q=$('closetSearch').value.toLowerCase(),cat=$('categoryFilter').value,season=$('seasonFilter').value;
-let list=items.filter(x=>(!cat||x.category===cat)&&(!season||x.season===season)&&(${x.name} ${x.color} ${x.notes}.toLowerCase().includes(q)));
-$('closetGrid').innerHTML=list.length?list.map(itemCard).join():'<div class="empty">No pieces found yet. Add something you love!</div>';
-}
-function renderLooks(){
-$('looksGrid').innerHTML=looks.length?looks.map(lookCard).join():'<div class="empty">Your saved outfits will show up here.</div>';
-$('planLook').innerHTML=looks.length?looks.map(l=><option value="${l.id}">${esc(l.name)}</option>).join():'<option value="">Save an outfit first</option>';
-}
-function lookCard(l){
-let chosen=l.items.map(id=>items.find(x=>String(x.id)===String(id))).filter(Boolean);
-return `<article class="look-card"><h3>${esc(l.name)}</h3>
-<p class="muted">${esc(l.notes||'')}</p>
-<div class="look-photos">${chosen.map(x=><div>${x.photo?<img src="${x.photo}" alt="${esc(x.name)}">:<span class="pill">${esc(x.name)}</span>}</div>).join()||'<span class="muted">Some original closet pieces are no longer available.</span>'}</div>
-<div class="actions"><button class="btn small" onclick="favoriteLook('${l.id}')">${l.favorite?'♥':'♡'} Favorite</button><button class="btn small" onclick="deleteLook('${l.id}')">Delete</button></div></article>`;
-}
-function renderPicks(){
-$('outfitPicks').innerHTML=items.length?items.map(x=><div class="pick">${x.photo?<img src="${x.photo}" alt="${esc(x.name)}">:''}<label><input type="checkbox" name="pick" value="${x.id}"> ${esc(x.name)}</label><span class="muted">${esc(x.category)}</span></div>).join():'<div class="empty">Add clothes to your closet first.</div>';
-}
-function renderCalendar(){
-let f=$('calendarFilter').value,today=new Date().toISOString().slice(0,10);
-let list=plans.filter(p=>f==='all'||(f==='upcoming'&&p.date>=today)||(f==='past'&&p.date<today)).sort((a,b)=>a.date.localeCompare(b.date));
-$('calendarList').innerHTML=list.length?list.map(p=>{
-let l=looks.find(x=>String(x.id)===String(p.lookId));
-return <div class="calendar-entry"><div><strong>${esc(p.date)} · ${esc(l?.name||'Saved outfit unavailable')}</strong><div class="muted">${esc(p.notes||'')}</div></div><button class="btn small" onclick="deletePlan('${p.id}')">Remove</button></div>;
-}).join():'<div class="empty">No outfit plans in this view.</div>';
-}
-function renderInspo(){
-$('inspoGrid').innerHTML=inspiration.length?inspiration.map(x=><article class="card item-card"><div class="photo">${img(x.photo,x.caption)}</div><div class="item-info"><p>${esc(x.caption||'Inspiration')}</p><button class="btn small" onclick="deleteInspo('${x.id}')">Remove</button></div></article>).join():'<div class="empty">Your inspiration board is waiting for its first idea.</div>';
-}
-function renderFavorites(){
-$('favoriteItems').innerHTML=items.filter(x=>x.favorite).map(itemCard).join()||'<div class="empty">No favorite clothing yet.</div>';
-$('favoriteLooks').innerHTML=looks.filter(x=>x.favorite).map(lookCard).join()||'<div class="empty">No favorite outfits yet.</div>';
-}
-function renderStats(){
-$('statItems').textContent=items.length;
-$('statLooks').textContent=looks.length;
-$('statFavs').textContent=items.filter(x=>x.favorite).length+looks.filter(x=>x.favorite).length;
-$('statPlanned').textContent=plans.length;
-let cats=['Tops','Bottoms','Dresses','Shoes','Accessories','Outerwear'];
-$('categorySummary').textContent=cats.map(c=>${c}: ${items.filter(x=>x.category===c).length}).join('  ·  ')||'Add your first piece to get started.';
-}
-function renderAll(){renderCloset();renderPicks();renderLooks();renderCalendar();renderInspo();renderFavorites();renderStats()}
-function fileData(file){
-return new Promise((resolve,reject)=>{
-if(!file)return resolve('');
-let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);
-});
+let looks=JSON.parse(localStorage.getItem('wardrobeLooks')||'[]');
+
+
+function store(){
+
+
+  localStorage.setItem('wardrobeItems',JSON.stringify(clothes));
+
+
+  localStorage.setItem('wardrobeLooks',JSON.stringify(looks));
+
+
 }
 
 
-$('itemForm').addEventListener('submit',async e=>{
-e.preventDefault();
-let f=e.target,photo=await fileData(f.photo.files[0]);
-items.push({id:Date.now(),name:f.name.value.trim(),category:f.category.value,color:f.color.value.trim(),season:f.season.value,notes:f.notes.value.trim(),photo,favorite:false});
-f.reset();$('addItem').classList.add('hidden');persist();
-});
-function editItem(id){
-let x=items.find(x=>String(x.id)===String(id));if(!x)return;
-let name=prompt('Item name:',x.name);if(name===null)return;
-let color=prompt('Color:',x.color||'');if(color===null)return;
-let notes=prompt('Notes:',x.notes||'');if(notes===null)return;
-x.name=name.trim()||x.name;x.color=color;x.notes=notes;persist();
+function showPage(page,btn){
+
+
+  document.getElementById('closet').classList.toggle('hidden',page!=='closet');
+
+
+  document.getElementById('outfits').classList.toggle('hidden',page!=='outfits');
+
+
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+
+  btn.classList.add('active');
+
+
+  render();
+
+
 }
-function favoriteItem(id){let x=items.find(x=>String(x.id)===String(id));if(x){x.favorite=!x.favorite;persist()}}
-function deleteItem(id){if(!confirm('Remove this piece from your closet?'))return;items=items.filter(x=>String(x.id)!==String(id));persist()}
-$('closetSearch').addEventListener('input',renderCloset);
-$('categoryFilter').addEventListener('change',renderCloset);
-$('seasonFilter').addEventListener('change',renderCloset);
 
 
-$('lookForm').addEventListener('submit',e=>{
-e.preventDefault();
-let chosen=[...document.querySelectorAll('input[name="pick"]:checked')].map(x=>x.value);
-if(!chosen.length){alert('Choose at least one closet piece.');return}
-looks.push({id:Date.now(),name:$('lookName').value.trim(),notes:$('lookNotes').value.trim(),items:chosen,favorite:false});
-$('lookName').value='';$('lookNotes').value='';persist();
-});
-function favoriteLook(id){let x=looks.find(x=>String(x.id)===String(id));if(x){x.favorite=!x.favorite;persist()}}
-function deleteLook(id){
-if(confirm('Delete this saved outfit?')){
-looks=looks.filter(x=>String(x.id)!==String(id));
-plans=plans.filter(p=>String(p.lookId)!==String(id));persist();
-}}
-$('calendarForm').addEventListener('submit',e=>{
-e.preventDefault();
-if(!$('planLook').value){alert('Save an outfit first.');return}
-plans.push({id:Date.now(),date:$('planDate').value,lookId:$('planLook').value,notes:$('planNotes').value});
-$('planNotes').value='';persist();
-});
-function deletePlan(id){plans=plans.filter(p=>String(p.id)!==String(id));persist()}
-$('calendarFilter').addEventListener('change',renderCalendar);
+function addItem(){
 
 
-$('inspoForm').addEventListener('submit',async e=>{
-e.preventDefault();
-let photo=await fileData($('inspoPhoto').files[0]);
-inspiration.push({id:Date.now(),photo,caption:$('inspoCaption').value});
-$('inspoCaption').value='';$('inspoPhoto').value='';persist();
-});
-function deleteInspo(id){inspiration=inspiration.filter(x=>String(x.id)!==String(id));persist()}
+  const file=document.getElementById('photo').files[0];
 
 
-$('generateBtn').addEventListener('click',()=>{
-let pool=[...items];
-if(!pool.length){$('randomResult').innerHTML='<div class="empty">Add pieces to your closet first.</div>';return}
-let count=Math.min(pool.length,Math.max(2,Math.min(4,pool.length))),chosen=[];
-while(chosen.length<count){let i=Math.floor(Math.random()*pool.length),x=pool.splice(i,1)[0];chosen.push(x)}
-randomIds=chosen.map(x=>x.id);
-$('randomResult').innerHTML=chosen.map(x=><div class="pick">${x.photo?<img src="${x.photo}" alt="${esc(x.name)}">:''}<strong>${esc(x.name)}</strong><div class="muted">${esc(x.category)}</div></div>).join('');
-$('saveRandom').classList.remove('hidden');
-});
-$('saveRandom').addEventListener('click',()=>{
-if(!randomIds.length)return;
-let name=prompt('Name this outfit:','New outfit idea');
-if(name)looks.push({id:Date.now(),name,notes:'Generated with Style Me',items:randomIds,favorite:false});
-persist();showPage('studio');
-});
+  const name=document.getElementById('name').value.trim();
 
 
-$('findForm').addEventListener('submit',async e=>{
-e.preventDefault();
-let desc=$('findDescription').value.trim(),budget=$('findBudget').value,type=$('findType').value,photo=await fileData($('findPhoto').files[0]);
-let terms=desc.split(/[,;]+/).map(s=>s.trim()).filter(Boolean);
-if(!terms.length)terms=[desc];
-let searches=terms.map((term,i)=>{
-let query=encodeURIComponent(${term} ${budget} ${type==='similar'?'similar style':''} clothing);
-return <article class="card"><div class="eyebrow">Shopping search ${i+1}</div><h3>${esc(term)}</h3><p class="muted">${type==='exact'?'Search for the described item':'Find exact and similar options'}${budget?' · '+esc(budget):''}</p><div class="actions"><a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=shop&q=${query}">Search shopping</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=${query}">Search web</a></div></article>;
-}).join('');
-$('findResults').innerHTML=(photo?<div class="card"><div class="photo">${img(photo,'Uploaded outfit inspiration')}</div><div class="item-info">Your inspiration image</div></div>:'')+searches+'<div class="notice wide">These are search links, not verified product matches. Compare photos, sizing, materials, prices, and store details before buying.</div>';
-});
-renderAll();
-</script>
-</body>
-</html>
+  const category=document.getElementById('category').value;
+
+
+  if(!file){alert('Please select a clothing photo first.');return}
+
+
+  if(!file.type.startsWith('image/')){alert('Please select an image.');return}
+
+
+  if(file.size>810241024){alert('Please choose an image smaller than 8 MB.');return}
+
+
+  const reader=new FileReader();
+
+
+  reader.onload=()=>{
+
+
+    const img=new Image();
+
+
+    img.onload=()=>{
+
+
+      const canvas=document.createElement('canvas');
+
+
+      const scale=Math.min(1,650/Math.max(img.width,img.height));
+
+
+      canvas.width=img.width*scale;
+
+
+      canvas.height=img.height*scale;
+
+
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+
+
+      clothes.push({
+
+
+        id:Date.now(),
+
+
+        name:name||category,
+
+
+        category,
+
+
+        image:canvas.toDataURL('image/jpeg',0.7)
+
+
+      });
+
+
+      try{
+
+
+        store();
+
+
+        document.getElementById('photo').value='';
+
+
+        document.getElementById('name').value='';
+
+
+        render();
+
+
+      }catch(e){
+
+
+        clothes.pop();
+
+
+        alert('Your browser storage is full. Try removing some photos.');
+
+
+      }
+
+
+    };
+
+
+    img.src=reader.result;
+
+
+  };
+
+
+  reader.readAsDataURL(file);
+
+
+}
+
+
+function removeItem(id){
+
+
+  clothes=clothes.filter(x=>x.id!==id);
+
+
+  looks=looks.map(l=>({...l,ids:l.ids.filter(i=>i!==id)}));
+
+
+  store();
+
+
+  render();
+
+
+}
+
+
+function render(){
+
+
+  const area=document.getElementById('wardrobe');
+
+
+  area.innerHTML='';
+
+
+  clothes.forEach(x=>{
+
+
+    const card=document.createElement('div');
+
+
+    card.className='item';
+
+
+    const im=document.createElement('img');
+
+
+    im.src=x.image;
+
+
+    im.alt=x.name;
+
+
+    const p=document.createElement('p');
+
+
+    p.textContent=x.name;
+
+
+    const small=document.createElement('small');
+
+
+    small.textContent=x.category;
+
+
+    const del=document.createElement('button');
+
+
+    del.className='delete';
+
+
+    del.textContent='Remove piece';
+
+
+    del.onclick=()=>removeItem(x.id);
+
+
+    card.append(im,p,small,document.createElement('br'),del);
+
+
+    area.append(card);
+
+
+  });
+
+
+  document.getElementById('count').textContent=clothes.length+' PIECES';
+
+
+  document.getElementById('empty').style.display=clothes.length?'none':'block';
+
+
+  const choices=document.getElementById('choices');
+
+
+  choices.innerHTML='';
+
+
+  clothes.forEach(x=>{
+
+
+    const label=document.createElement('label');
+
+
+    const cb=document.createElement('input');
+
+
+    cb.type='checkbox';
+
+
+    cb.value=x.id;
+
+
+    label.append(cb,document.createTextNode(x.name));
+
+
+    choices.append(label);
+
+
+  });
+
+
+  const saved=document.getElementById('saved');
+
+
+  saved.innerHTML='';
+
+
+  looks.forEach(l=>{
+
+
+    const box=document.createElement('div');
+
+
+    box.className='outfit';
+
+
+    const h=document.createElement('h3');
+
+
+    h.textContent=l.name;
+
+
+    const small=document.createElement('p');
+
+
+    small.className='subtitle';
+
+
+    small.textContent=l.occasion;
+
+
+    box.append(h,small);
+
+
+    l.ids.forEach(id=>{
+
+
+      const x=clothes.find(c=>c.id===id);
+
+
+      if(x){
+
+
+        const im=document.createElement('img');
+
+
+        im.src=x.image;
+
+
+        im.alt=x.name;
+
+
+        box.append(im);
+
+
+      }
+
+
+    });
+
+
+    const del=document.createElement('button');
+
+
+    del.className='delete';
+
+
+    del.textContent='Delete outfit';
+
+
+    del.onclick=()=>{
+
+
+      looks=looks.filter(a=>a.id!==l.id);
+
+
+      store();
+
+
+      render();
+
+
+    };
+
+
+    box.append(document.createElement('br'),del);
+
+
+    saved.append(box);
+
+
+  });
+
+
+  document.getElementById('emptyLooks').style.display=looks.length?'none':'block';
+
+
+}
+
+
+function saveOutfit(){
+
+
+  const ids=[...document.querySelectorAll('#choices input:checked')].map(x=>Number(x.value));
+
+
+  if(!ids.length){alert('Please select at least one piece.');return}
+
+
+  looks.push({
+
+
+    id:Date.now(),
+
+
+    name:document.getElementById('outfitName').value.trim()||'My outfit',
+
+
+    occasion:document.getElementById('occasion').value,
+
+
+    ids
+
+
+  });
+
+
+  store();
+
+
+  document.getElementById('outfitName').value='';
+
+
+  document.querySelectorAll('#choices input').forEach(x=>x.checked=false);
